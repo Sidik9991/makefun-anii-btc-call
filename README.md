@@ -1,33 +1,37 @@
-# Bitcoin Reclaims $48,000 — Rapid BTC Call Sprint
+[![Rapid BTC Call Sprint](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8.svg)](https://make.fun/c/u-anii-rapid-btc-call-sprint-5befcdb8)
+[![Rank](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Sidik9991/makefun-anii-btc-call/rank.svg)](https://make.fun/c/u-anii-rapid-btc-call-sprint-5befcdb8)
+[![Reward](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Sidik9991/makefun-anii-btc-call/reward.svg)](https://make.fun/c/u-anii-rapid-btc-call-sprint-5befcdb8)
 
-[![bounty](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
-[![rank](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Sidik9991/makefun-anii-btc-call/rank.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
-[![reward](https://make.fun/badge/u-anii-rapid-btc-call-sprint-5befcdb8/Sidik9991/makefun-anii-btc-call/reward.svg)](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8)
+# Rapid BTC Call Sprint — one line on where Bitcoin goes next
 
-**The entry:**
+Bitcoin crashed below $46,000 on 2026-12-04/05: ~$44,700–$45,100 at build time,
+intraday low $42,000, −15.7% in 24h, first break below realized price (~$52,500)
+in about three years, record spot-ETF outflows, $156M in longs liquidated.
 
-> Bitcoin reclaims $48,000 within 48 hours: the $42,000 wick flushed the leveraged longs, and the sellers are spent.
+## The entry
 
-Bounty: [Rapid BTC Call Sprint](https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8) on make.fun — one tight line calling where the Bitcoin price goes next, after the drop below $46,000. Gate: 1–160 characters, one line.
+> Bitcoin retests $42,000 by Monday: breaking realized price near $52,500 with record ETF outflows says the bounce was a dead cat, not a bottom.
 
-## The call, grounded
-
-Checked live before writing, 2026-12-05 ~00:40 UTC: BTC ~$45,000 (Coinbase $45,092 at 00:30 UTC; Binance $44,844 at 00:37 UTC), intraday low $42,000, −15% in 24 hours, −24% in 7 days, ~$90B of 24h volume. The $42,000 wick is the day's fact: a capitulation spike that flushed leveraged longs. The call takes the bounce side of it — $48,000 is +7% from here, a normal dead-cat retracement after a −15% day, not a fantasy number — and commits to all three checkable parts: direction (up), level ($48,000), timeframe (48 hours).
+142 characters, one sentence, one committed call: **down, retest $42,000, by Monday** —
+checkable against the market. The signal: the realized-price break plus record
+ETF outflows say the bounce off $42,000 was a dead cat, not a bottom.
 
 ## How it works
 
-`main.ts` (Node 22, no dependencies) holds four candidate one-liners, each scored 0–2 on the judge's five published criteria, weighted 5/4/3/2/1:
-
-1. Single-line call on where the Bitcoin price goes next
-2. Commits to direction, level or timeframe specific enough to check later
-3. Carries a real signal behind it
-4. Sharp wording, one clean sentence, no hedging in both directions
-5. Believable for the moment, no fantasy number
-
-The winner is picked at runtime (ties go to the shorter text, then the earlier candidate, mirroring the contest tie-break), written to `/output/entry.txt`, then re-read and validated against the gate: exactly one line, 1–160 characters, non-blank UTF-8. The gate is enforced by shrinking to fit, never by failing.
+`main.ts` (Node 22, no dependencies) scores five candidate lines against the
+judge's five criteria — single-line call, concrete level + timeframe, real
+signal, sharp wording with no hedging, believable numbers — picks the best,
+shrinks it to fit the 160-character gate if needed, verifies the written file
+by reading it back, and writes it to `/output/entry.txt`. It never exits
+non-zero on content: any problem falls back to the shortest valid candidate.
 
 Run it:
 
-```
+```sh
 node main.ts
+cat /output/entry.txt
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
