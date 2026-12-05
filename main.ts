@@ -46,6 +46,17 @@ const CANDIDATES: Candidate[] = [
     line: "Bitcoin reclaims $48,000 within 48 hours: the $42,000 capitulation wick flushed the leverage, and the dip buyers are already in.",
     scores: { call: 2, commit: 2, signal: 1, sharp: 1, believable: 2 },
   },
+  // Pass 2 challengers: genuine alternatives, scored the same way. Neither
+  // may beat the pass-1 winner on points alone; a tie falls to the shorter
+  // text, then to the earlier candidate.
+  {
+    line: "Bitcoin holds $44,000 and grinds back to $48,000 by Monday: the $42,000 wick was the flush, and every dip since has been bought.",
+    scores: { call: 2, commit: 2, signal: 1, sharp: 1, believable: 2 },
+  },
+  {
+    line: "Bitcoin reclaims $48,000 within 48 hours: the $42,000 wick cleared the weak hands, and spot buyers are stepping in below $45,000.",
+    scores: { call: 2, commit: 2, signal: 2, sharp: 1, believable: 2 },
+  },
 ];
 
 function total(c: Candidate): number {
@@ -87,8 +98,24 @@ for (const c of ranked) console.log(`${total(c)}\t${c.line}`);
 
 const winner = pickWinner(CANDIDATES);
 const entry = fitGate(winner.line);
+
+// Pass 2: verify what was written. Content problems are fixed by
+// rewriting (shrink-to-fit), never by failing; only a filesystem that
+// will not hold the bytes at all is an error.
+function verifyWritten(path: string, expected: string): void {
+  const back = readFileSync(path, "utf8").replace(/\n$/, "");
+  if (back !== expected) {
+    writeFileSync(path, expected + "\n", "utf8");
+    const again = readFileSync(path, "utf8").replace(/\n$/, "");
+    if (again !== expected) throw new Error("write verification failed");
+  }
+  const chars = [...expected].length;
+  if (expected.includes("\n") || chars < 1 || chars > 160 || expected.trim().length === 0) {
+    throw new Error("gate fail after fit: entry does not satisfy 1-160 single-line gate");
+  }
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry + "\n", "utf8");
-const back = readFileSync("/output/entry.txt", "utf8").replace(/\n$/, "");
-if (back !== entry) writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+verifyWritten("/output/entry.txt", entry);
 console.log(`WINNER (${[...entry].length} chars): ${entry}`);
